@@ -35,7 +35,7 @@
   function picture(url,title) {
     const box=node('div','preview one');
     const src=validUrl(url);
-    if(src) { const img=node('img'); img.src=src; img.alt='Imagem do projeto: '+title; img.loading='lazy'; img.style.cssText='width:100%;height:100%;object-fit:cover;position:relative;z-index:1'; img.onerror=()=>img.remove(); box.append(img); }
+    if(src) { const img=node('img'); img.src=src; img.alt='Imagem do projeto: '+title; img.loading='lazy'; img.style.cssText='width:100%;height:100%;object-fit:contain;position:relative;z-index:1'; img.onerror=()=>img.remove(); box.append(img); }
     return box;
   }
   function card(row,indication=false) {
