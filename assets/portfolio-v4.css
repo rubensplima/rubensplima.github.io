@@ -26,3 +26,25 @@
 .portfolio-switcher a{color:#087d99;text-decoration:none}
 .portfolio-switcher a:hover{text-decoration:underline}
 @media(max-width:560px){.portfolio-switcher{gap:8px 14px;font-size:11px}}
+
+/* Serviços profissionais */
+.services{scroll-margin-top:105px}
+.services .kicker,.services .tag{color:#08748d}
+.services-intro{max-width:740px;margin:0 0 28px;color:var(--muted)}
+.service-card:hover{transform:none;box-shadow:none}
+.service-card .cardbody{padding:24px}
+.service-card svg{width:26px;height:26px;margin-bottom:14px;fill:none;stroke:#087d99;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.service-actions{margin-top:auto;padding-top:16px;border-top:1px solid #e0e5e7}
+.service-actions .button{width:100%;justify-content:center;text-align:center;padding:10px 14px}
+.services-note{margin:24px 0 0;padding-top:20px;border-top:1px solid #d9dfe1;color:var(--muted);font-size:14px;text-align:center}
+.services a:focus-visible,.navlinks a:focus-visible,.contact a:focus-visible{outline:2px solid #087d99;outline-offset:3px}
+.contact a:focus-visible{outline-color:#7ee1f4}
+@media (min-width:561px) and (max-width:900px){
+  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .services{scroll-margin-top:125px}
+}
+@media (max-width:560px){
+  .services{scroll-margin-top:175px}
+}

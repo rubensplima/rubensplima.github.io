@@ -74,8 +74,91 @@
       grid.replaceChildren(node('p','micro','Não foi possível carregar os registros agora.'));
     }
   }
+  const pageArea = document.body.dataset.portfolioArea || 'dados';
+  const servicesAnchor = document.querySelector('#competencias');
+  if (servicesAnchor && pageArea !== 'indicacoes') renderServices(servicesAnchor, pageArea);
+
+  function renderServices(anchor, area) {
+    const services = [
+      {
+        id: 'artigos-seo', order: 1, active: true, area: 'copywriting', category: 'Conteúdo',
+        title: 'Artigos e conteúdo SEO',
+        description: 'Produção de artigos, blog posts e conteúdos digitais em português brasileiro, com pesquisa, clareza e estratégia editorial.',
+        icon: 'M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M8 10h8 M8 15h6',
+        platform: 'Fiverr', url: 'https://www.fiverr.com/s/wbD2ylo'
+      },
+      {
+        id: 'revisao-edicao', order: 2, active: true, area: 'copywriting', category: 'Edição',
+        title: 'Revisão e edição de textos',
+        description: 'Revisão gramatical, aprimoramento da fluidez, organização textual e preservação da identidade e da voz do autor.',
+        icon: 'M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7 M17 3a2.8 2.8 0 0 1 4 4L11 17l-5 1 1-5z',
+        platform: 'Fiverr', url: 'https://www.fiverr.com/s/xrEwpvZ'
+      },
+      {
+        id: 'producao-ebooks', order: 3, active: true, area: 'copywriting', category: 'Publicação',
+        title: 'Produção profissional de e-books',
+        description: 'Desenvolvimento de livros digitais em português brasileiro, da concepção e estruturação do conteúdo à preparação editorial.',
+        icon: 'M12 5v16 M12 5C9 3 5 3 2 3v16c4 0 7 0 10 2 3-2 6-2 10-2V3c-3 0-7 0-10 2z',
+        platform: 'Fiverr', url: 'https://www.fiverr.com/s/BbwKp6W'
+      }
+    ];
+    const visibleServices = services
+      .filter(service => service.active && (area === 'todos' || service.area === area))
+      .sort((a, b) => a.order - b.order);
+    if (!visibleServices.length) return;
+
+    const section = node('section', 'section services');
+    section.id = 'servicos';
+    section.setAttribute('aria-labelledby', 'servicos-titulo');
+    const wrap = node('div', 'wrap');
+    const editorialOnly = visibleServices.every(service => service.area === 'copywriting');
+    const heading = node('h2', '', editorialOnly
+      ? 'Transformando ideias em conteúdo de qualidade.'
+      : 'Conheça os serviços disponíveis.');
+    heading.id = 'servicos-titulo';
+    const intro = node('p', 'services-intro', editorialOnly
+      ? 'Serviços especializados de escrita, revisão e produção editorial para empresas, profissionais e autores independentes.'
+      : 'Serviços para empresas, profissionais e autores independentes.');
+    const servicesGrid = node('div', 'grid services-grid');
+    wrap.append(node('div', 'kicker', 'Serviços profissionais'), heading, intro, servicesGrid);
+    if (editorialOnly) {
+      wrap.append(node('p', 'services-note', 'Atendimento nacional e internacional · Especialização em português brasileiro.'));
+    }
+    section.append(wrap);
+
+    visibleServices.forEach(service => {
+      const article = node('article', 'card service-card');
+      article.id = service.id;
+      const body = node('div', 'cardbody');
+      const svgNamespace = 'http://www.w3.org/2000/svg';
+      const icon = document.createElementNS(svgNamespace, 'svg');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS(svgNamespace, 'path');
+      path.setAttribute('d', service.icon);
+      icon.append(path);
+
+      const category = String(service.order).padStart(2, '0') + ' / ' + service.category;
+      body.append(icon, node('span', 'tag', category), node('h3', '', service.title), node('p', '', service.description));
+
+      const href = validUrl(service.url);
+      if (href) {
+        const label = service.buttonText || 'Contratar no ' + service.platform;
+        const link = node('a', 'button', label + ' ↗');
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', label + ' — ' + service.title + ' (abre em nova aba)');
+        const actions = node('div', 'service-actions');
+        actions.append(link);
+        body.append(actions);
+      }
+      article.append(body);
+      servicesGrid.append(article);
+    });
+    anchor.after(section);
+  }
   if(document.querySelector('#indicacoes-grid')) render('Indicações','#indicacoes-grid',null,true);
-  const pageArea=document.body.dataset.portfolioArea || 'dados';
   if(document.querySelector('#projetos')) render('Projetos','#projetos .grid',pageArea==='todos'?null:pageArea);
   document.querySelector('#filtros button[data-area="todos"]')?.setAttribute('aria-pressed','true');
   document.querySelectorAll('#filtros button').forEach(b=>b.addEventListener('click',()=>{
