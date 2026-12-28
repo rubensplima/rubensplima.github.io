@@ -1,6 +1,6 @@
 # Portfólio profissional — Rubens Lima (V4)
 
-Portfólio profissional com três áreas de atuação: **Dados**, **Copywriting** e **Desenvolvimento Web**. O projeto reúne trabalhos e indicações em páginas independentes, com visual responsivo e identidade visual própria.
+Portfólio profissional com três áreas de atuação: **Dados**, **Desenvolvimento Web, Automação** e **Copywriting**. O projeto reúne trabalhos e indicações em páginas independentes, com visual responsivo e identidade visual própria.
 
 **Site oficial:** https://portfolio.rubensplima.com/
 
@@ -53,6 +53,13 @@ As abas `Projetos` e `Indicações` alimentam os cartões. A visibilidade dos re
 ## Publicação da V4
 
 A V4 foi aprovada em testes no computador e no celular e enviada à branch `main` em 23/10/2026. Os arquivos legados não substituídos foram mantidos no repositório.
+
+## Atualização — 28/12/2026
+
+- Banner hero nas quatro frentes: `images/banner-desk.jpeg` (desktop) e `images/banner-mobile.jpeg` (mobile, via `@media (max-width:768px)` no CSS compartilhado), com o texto sobre a imagem e H1 fluido via `clamp()`.
+- SEO fino nos quatro heads: Open Graph, Twitter Card, canonical, robots e theme-color por frente; schema `Person` na página inicial.
+- Título e meta description da página inicial atualizados para o posicionamento **Dados · Web · Automação**; as demais frentes mantêm títulos por área.
+- Alteração feita em branch própria (`banner-hero`), testada localmente com servidor HTTP local (a abertura via `file://` bloqueia a leitura da planilha por CORS) e promovida à `main` após conferência das quatro frentes em desktop e mobile.
 
 ---
 
