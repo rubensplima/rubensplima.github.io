@@ -48,3 +48,40 @@
 @media (max-width:560px){
   .services{scroll-margin-top:175px}
 }
+
+/* ===== Banner hero (branch banner-hero) ===== */
+.hero{
+  background-image:
+    linear-gradient(90deg, rgba(248,250,252,.92) 0%, rgba(248,250,252,.75) 42%, rgba(248,250,252,0) 68%),
+    url("../images/banner-desk.jpeg");
+  background-size:cover;
+  background-position:center right;
+  background-repeat:no-repeat;
+}
+.hero-layout{display:block;}
+.hero-copy{max-width:560px;}
+.hero h1{
+  font-size:clamp(2.1rem, 4vw, 3.1rem);
+  line-height:1.08;
+  letter-spacing:-.01em;
+}
+.hero-person{display:none;}
+.hero::before,.hero::after{display:none;}
+.hero-layout{width:100%;}
+.hero{height:760px;padding:0;display:flex;align-items:center;overflow:hidden;}
+
+@media (max-width:768px){
+  .hero{
+    min-height:880px;
+    background-image:
+      linear-gradient(180deg, rgba(248,250,252,.88) 0%, rgba(248,250,252,.55) 36%, rgba(248,250,252,0) 58%),
+      url("../images/banner-mobile.jpeg");
+    background-size:cover;
+    background-position:center bottom;
+    background-repeat:no-repeat;
+  }
+  .hero-copy{max-width:100%;}
+  .hero h1{font-size:clamp(1.9rem, 8vw, 2.6rem);}
+  .hero-layout::after{display:none;}
+  .hero .micro{color:#1e3a5f;font-weight:700;}
+}
