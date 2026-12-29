@@ -69,6 +69,19 @@
 .hero::before,.hero::after{display:none;}
 .hero-layout{width:100%;}
 .hero{height:760px;padding:0;display:flex;align-items:center;overflow:hidden;}
+.hero-layout{height:100%;}
+.hero-copy{display:flex;flex-direction:column;height:100%;justify-content:center;}
+.hero .actions{margin-top:auto;}
+.hero .button.alt{background:rgba(255,255,255,.94);}
+.hero .micro{
+  display:inline-block;
+  align-self:flex-start;
+  background:rgba(248,250,252,.88);
+  padding:6px 12px;
+  border-radius:999px;
+  color:#1e3a5f;
+  font-weight:700;
+}
 
 @media (max-width:768px){
   .hero{
