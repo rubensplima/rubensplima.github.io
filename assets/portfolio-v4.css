@@ -93,7 +93,8 @@
   background:rgba(248,250,252,.88);
   padding:6px 12px;
   border-radius:999px;
+  }
   .hero-copy{display:flex;flex-direction:column;min-height:820px;}
   .hero .actions{margin-top:auto;}
-}
+
 }
